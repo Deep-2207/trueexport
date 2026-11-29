@@ -33,7 +33,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
     <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
       {/* Top micro bar */}
       <div className="bg-[#0a1c2e] text-slate-300 text-xs py-1.5 px-4 border-b border-white/10 hidden md:block">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
+        <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-5">
             <span className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-[#D6A65D]" />
@@ -66,7 +66,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
             : 'bg-[#102A43]/90 backdrop-blur-md border-b border-white/10 py-4'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Brand Logo */}
           <Link to="/" className="flex items-center gap-3 group">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#D6A65D] to-[#b3853f] flex items-center justify-center text-[#102A43] font-bold text-xl shadow-md">
