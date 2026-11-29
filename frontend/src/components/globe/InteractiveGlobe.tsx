@@ -6,7 +6,7 @@ import { Globe, MapPin, Compass, ShieldCheck } from 'lucide-react';
 export const InteractiveGlobe: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [selectedRoute, setSelectedRoute] = useState<TradeRoute | null>(TRADE_DESTINATIONS[0]);
-  const [isRotating, setIsRotating] = useState(true);
+  const [isRotating, setIsRotating] = useState(false);
   const [webGLError, setWebGLError] = useState(false);
 
   useEffect(() => {
@@ -41,9 +41,9 @@ export const InteractiveGlobe: React.FC = () => {
 
     // Globe Group
     const globeGroup = new THREE.Group();
-    // Tilt globe slightly for realistic view
-    globeGroup.rotation.x = 0.3;
-    globeGroup.rotation.y = -1.2; // Point towards India initially
+    // Center directly on Gujarat, India
+    globeGroup.rotation.x = 0.40;
+    globeGroup.rotation.y = -2.788;
     scene.add(globeGroup);
 
     const GLOBE_RADIUS = 75;

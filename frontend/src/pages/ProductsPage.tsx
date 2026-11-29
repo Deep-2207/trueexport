@@ -181,6 +181,9 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ onOpenQuote }) => {
                     <img
                       src={product.image}
                       alt={product.name}
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1598965675045-45c5e72c7d05?auto=format&fit=crop&w=800&q=80';
+                      }}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute top-4 left-4 flex gap-2">

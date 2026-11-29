@@ -11,7 +11,7 @@ export const AboutSection: React.FC = () => {
             <div className="relative">
               <div className="aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
                 <img
-                  src="https://images.unsplash.com/photo-1567406899672-881e19488421?auto=format&fit=crop&w=800&q=80"
+                  src="https://images.unsplash.com/photo-1598965675045-45c5e72c7d05?auto=format&fit=crop&w=800&q=80"
                   alt="Gujarat Saurashtra Groundnut and Peanut harvest"
                   className="w-full h-full object-cover"
                 />
