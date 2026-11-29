@@ -10,7 +10,6 @@ import { AboutPage } from './pages/AboutPage';
 import { ProductsPage } from './pages/ProductsPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
 import { ExportsPage } from './pages/ExportsPage';
-import { ImportsPage } from './pages/ImportsPage';
 import { GlobalPresencePage } from './pages/GlobalPresencePage';
 import { QuotePage } from './pages/QuotePage';
 import { ContactPage } from './pages/ContactPage';
@@ -43,7 +42,6 @@ export function App() {
               element={<ProductDetailPage onOpenQuote={handleOpenQuote} />}
             />
             <Route path="/exports" element={<ExportsPage />} />
-            <Route path="/imports" element={<ImportsPage />} />
             <Route path="/global-presence" element={<GlobalPresencePage />} />
             <Route path="/quote" element={<QuotePage />} />
             <Route path="/contact" element={<ContactPage />} />

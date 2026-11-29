@@ -24,7 +24,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
     { label: 'About Us', href: '/about' },
     { label: 'Products', href: '/products' },
     { label: 'Exports', href: '/exports' },
-    { label: 'Imports', href: '/imports' },
     { label: 'Global Presence', href: '/global-presence' },
     { label: 'Contact', href: '/contact' },
   ];

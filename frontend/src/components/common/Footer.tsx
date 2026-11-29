@@ -57,7 +57,6 @@ export const Footer: React.FC = () => {
               <li><Link to="/about" className="hover:text-[#D6A65D] transition-colors">About Our Startup</Link></li>
               <li><Link to="/products" className="hover:text-[#D6A65D] transition-colors">Magfadi & Masala</Link></li>
               <li><Link to="/exports" className="hover:text-[#D6A65D] transition-colors">Exports & Ports</Link></li>
-              <li><Link to="/imports" className="hover:text-[#D6A65D] transition-colors">Import Sourcing</Link></li>
               <li><Link to="/global-presence" className="hover:text-[#D6A65D] transition-colors">Global Trade Hubs</Link></li>
               <li><Link to="/contact" className="hover:text-[#D6A65D] transition-colors">Contact Gujarat Desk</Link></li>
             </ul>

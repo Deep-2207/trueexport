@@ -264,9 +264,8 @@ export const InquirySection: React.FC<InquirySectionProps> = ({ initialProduct =
                     >
                       <option value="Product quotation">Product Quotation</option>
                       <option value="Bulk purchase">Bulk Purchase / Long-term Contract</option>
-                      <option value="Import inquiry">Import Sourcing into India</option>
                       <option value="Export inquiry">Overseas Export Request</option>
-                      <option value="Supplier partnership">Supplier / Mine Partnership</option>
+                      <option value="Supplier partnership">Farmer / Mandi Partnership</option>
                     </select>
                   </div>
 
