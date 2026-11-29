@@ -28,7 +28,7 @@ export const PRODUCTS_DATA: Product[] = [
     category: 'Groundnuts',
     type: 'Export',
     shortDescription: 'Premium HPS groundnut kernels sourced directly from the Saurashtra farming belt in Gujarat. Rich in oil content, bold count, and naturally sweet taste.',
-    image: 'https://images.unsplash.com/photo-1598965675045-45c5e72c7d05?auto=format&fit=crop&w=800&q=80',
+    image: '/images/products/groundnuts.jpg',
     origin: 'Saurashtra, Gujarat, India',
     hsCode: '1202.42',
     varieties: ['Bold Kernels (40/50, 50/60, 60/70, 70/80)', 'Java Kernels (50/60, 60/70, 70/80, 80/90)', 'TJ Groundnuts', 'G20 Gujarat Hybrid'],
