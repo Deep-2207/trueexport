@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, ArrowUpRight, Phone, Mail, MapPin } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 
 interface NavbarProps {
   onOpenQuote: (productName?: string) => void;
@@ -8,6 +9,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,13 +20,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
   }, []);
 
   const navLinks = [
-    { label: 'Home', href: '#home' },
-    { label: 'About Us', href: '#about' },
-    { label: 'Commodities', href: '#categories' },
-    { label: 'Magfadi & Masala', href: '#products' },
-    { label: 'Global Reach', href: '#globe' },
-    { label: 'Export Process', href: '#process' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Home', href: '/' },
+    { label: 'About Us', href: '/about' },
+    { label: 'Products', href: '/products' },
+    { label: 'Exports', href: '/exports' },
+    { label: 'Imports', href: '/imports' },
+    { label: 'Global Presence', href: '/global-presence' },
+    { label: 'Contact', href: '/contact' },
   ];
 
   return (
@@ -35,7 +37,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
           <div className="flex items-center gap-5">
             <span className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-[#D6A65D]" />
-              Indian Merchant Exporter &bull; Gujarat Origin Hub
+              Gujarat Merchant Exporter &bull; Mundra & Kandla Outbound
             </span>
             <span className="text-slate-400 flex items-center gap-1">
               <MapPin className="w-3 h-3 text-[#D6A65D]" />
@@ -45,7 +47,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
           <div className="flex items-center gap-5">
             <a href="tel:+919847061223" className="flex items-center gap-1 hover:text-[#D6A65D] transition-colors">
               <Phone className="w-3.5 h-3.5 text-[#D6A65D]" />
-              Trade Desk: +91 9847061223
+              +91 9847061223
             </a>
             <span className="text-white/20">|</span>
             <a href="mailto:info@truewayexports.com" className="flex items-center gap-1 hover:text-[#D6A65D] transition-colors">
@@ -66,7 +68,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Brand Logo */}
-          <a href="#home" className="flex items-center gap-3 group">
+          <Link to="/" className="flex items-center gap-3 group">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#D6A65D] to-[#b3853f] flex items-center justify-center text-[#102A43] font-bold text-xl shadow-md">
               T
             </div>
@@ -80,23 +82,28 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
                 EXPORTS &bull; GUJARAT
               </span>
             </div>
-          </a>
+          </Link>
 
           {/* Desktop Nav Links */}
-          <div className="hidden lg:flex items-center gap-7">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className={`text-sm font-medium transition-colors ${
-                  isScrolled
-                    ? 'text-slate-700 hover:text-[#102A43]'
-                    : 'text-slate-200 hover:text-[#D6A65D]'
-                }`}
-              >
-                {link.label}
-              </a>
-            ))}
+          <div className="hidden lg:flex items-center gap-6">
+            {navLinks.map((link) => {
+              const isActive = location.pathname === link.href;
+              return (
+                <Link
+                  key={link.label}
+                  to={link.href}
+                  className={`text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'text-[#D6A65D] font-bold'
+                      : isScrolled
+                      ? 'text-slate-700 hover:text-[#102A43]'
+                      : 'text-slate-200 hover:text-[#D6A65D]'
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </div>
 
           {/* Action Button */}
@@ -129,14 +136,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote }) => {
           <div className="lg:hidden bg-[#102A43] border-b border-white/10 px-6 py-6 space-y-4">
             <div className="flex flex-col space-y-3">
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.label}
-                  href={link.href}
+                  to={link.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className="text-slate-200 hover:text-[#D6A65D] font-medium py-1 border-b border-white/5"
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
             </div>
 
