@@ -5,9 +5,18 @@ import { Globe, MapPin, Compass, ShieldCheck } from 'lucide-react';
 
 export const InteractiveGlobe: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const globeGroupRef = useRef<THREE.Group | null>(null);
   const [selectedRoute, setSelectedRoute] = useState<TradeRoute | null>(TRADE_DESTINATIONS[0]);
   const [isRotating, setIsRotating] = useState(false);
   const [webGLError, setWebGLError] = useState(false);
+
+  const handleCenterGujarat = () => {
+    setIsRotating(false);
+    if (globeGroupRef.current) {
+      globeGroupRef.current.rotation.x = 0.40;
+      globeGroupRef.current.rotation.y = -2.788;
+    }
+  };
 
   useEffect(() => {
     const container = containerRef.current;
@@ -44,6 +53,7 @@ export const InteractiveGlobe: React.FC = () => {
     // Center directly on Gujarat, India
     globeGroup.rotation.x = 0.40;
     globeGroup.rotation.y = -2.788;
+    globeGroupRef.current = globeGroup;
     scene.add(globeGroup);
 
     const GLOBE_RADIUS = 75;
@@ -267,21 +277,37 @@ export const InteractiveGlobe: React.FC = () => {
               Interactive 3D Earth Visualization
             </div>
 
-            <button
-              onClick={() => setIsRotating(!isRotating)}
-              className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
-              title="Toggle auto-rotation"
-            >
-              <Compass className="w-3.5 h-3.5" />
-              {isRotating ? 'Pause Rotation' : 'Auto Rotate'}
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={handleCenterGujarat}
+                className="inline-flex items-center gap-1.5 text-xs text-[#D6A65D] hover:text-white px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-[#D6A65D]/30 transition-colors cursor-pointer"
+                title="Center directly on Gujarat"
+              >
+                <MapPin className="w-3.5 h-3.5 text-[#D6A65D]" />
+                Center Gujarat
+              </button>
+
+              <button
+                onClick={() => setIsRotating(!isRotating)}
+                className="inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-colors cursor-pointer"
+                title="Toggle auto-rotation"
+              >
+                <Compass className="w-3.5 h-3.5" />
+                {isRotating ? 'Pause Rotation' : 'Auto Rotate'}
+              </button>
+            </div>
           </div>
 
           {/* 3D Canvas Container */}
           <div
             ref={containerRef}
-            className="w-full h-[340px] sm:h-[420px] my-auto cursor-grab active:cursor-grabbing flex items-center justify-center"
+            className="w-full h-[340px] sm:h-[420px] my-auto cursor-grab active:cursor-grabbing flex items-center justify-center relative"
           >
+            {/* Gujarat Center Pin Badge */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-16 pointer-events-none z-10 hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#102A43]/90 backdrop-blur-md border border-[#D6A65D] text-[11px] font-bold text-[#D6A65D] shadow-lg">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D6A65D] animate-ping" />
+              Gujarat Origin (Mundra & Kandla)
+            </div>
             {webGLError && (
               <div className="text-center p-6 bg-white/5 rounded-2xl border border-white/10">
                 <Globe className="w-12 h-12 text-[#D6A65D] mx-auto mb-3" />
